@@ -16,7 +16,7 @@ const Navbar = () => {
                 <button className="">Dashboard</button>
                 {/* dropdown */}
                 <div className="absolute hidden group-hover:block shadow-md mt-1 w-35 rounded z-10">
-                    <NavLink className="block px-4 py-2">Add Service</NavLink>
+                    <NavLink to='/addService' className="block px-4 py-2">Add Service</NavLink>
                     <NavLink className="block px-4 py-2">Manage Service</NavLink>
                     <NavLink className="block px-4 py-2">Booked Services</NavLink>
                     <NavLink className="block px-4 py-2">Service To Do</NavLink>
