@@ -10,16 +10,16 @@ const Navbar = () => {
 
     const links = <>
         <li><NavLink to='/'>Home</NavLink></li>
-        <li><NavLink>Service</NavLink></li>
+        <li><NavLink to='/allServices'>Service</NavLink></li>
         <li>
             <div className="relative group inline-block">
                 <button className="">Dashboard</button>
                 {/* dropdown */}
                 <div className="absolute hidden group-hover:block shadow-md mt-1 w-35 rounded z-10">
                     <NavLink to='/addService' className="block px-4 py-2">Add Service</NavLink>
-                    <NavLink className="block px-4 py-2">Manage Service</NavLink>
-                    <NavLink className="block px-4 py-2">Booked Services</NavLink>
-                    <NavLink className="block px-4 py-2">Service To Do</NavLink>
+                    <NavLink to='/manageService' className="block px-4 py-2">Manage Service</NavLink>
+                    <NavLink to='/bookedService' className="block px-4 py-2">Booked Services</NavLink>
+                    <NavLink to='/serviceToDo' className="block px-4 py-2">Service To Do</NavLink>
                 </div>
             </div>
         </li>

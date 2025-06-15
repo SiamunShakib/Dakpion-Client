@@ -9,7 +9,7 @@ const Register = () => {
   const { createUser , loginWithGoogle, updateUser } = use(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || '/';
+  const from = location.state || '/';
 
   const handleCreateUser = (e) => {
     e.preventDefault();

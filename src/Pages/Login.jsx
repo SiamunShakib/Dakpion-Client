@@ -1,5 +1,5 @@
 import React, { use } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import Swal from "sweetalert2";
 import { Helmet } from "react-helmet-async";
 import { AuthContext } from "../../AuthContext";
@@ -8,6 +8,8 @@ const Login = () => {
 
     const navigate = useNavigate();
     const { loginUser, loginWithGoogle} = use(AuthContext);
+    const location = useLocation();
+    const from = location.state || '/';
 
     const handleLogin = e =>{
       e.preventDefault();
@@ -18,7 +20,7 @@ const Login = () => {
 
        loginUser(email, password)
       .then(() =>{
-        navigate('/');
+        navigate(from);
          Swal.fire({
           position: "center",
           icon: "success",
@@ -44,7 +46,7 @@ const Login = () => {
                   showConfirmButton: false,
                   timer: 1500,
                     });
-      navigate('/')
+      navigate(from)
     }).catch(() => {
       
     })

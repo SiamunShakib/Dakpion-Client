@@ -5,8 +5,13 @@ import RootLayouts from "../Layouts/RootLayouts";
 import Home from "../Pages/Home";
 import Register from "../Pages/Register";
 import Login from "../Pages/Login";
-import AddService from "../Pages/AddService";
 import ServiceDetails from "../Pages/ServiceDetails";
+import PrivateRoute from "./PrivateRoute";
+import AddService from "../Pages/AddService";
+import ManageService from "../Pages/ManageService";
+import BookedService from "../Pages/BookedService";
+import ServiceToDo from "../Pages/ServiceToDo";
+import AllServices from "../Pages/AllServices";
 
 
 const Router = createBrowserRouter([
@@ -21,12 +26,29 @@ const Router = createBrowserRouter([
         },
         {
           path: '/addService',
-          Component: AddService
+          element: <PrivateRoute><AddService/></PrivateRoute>
         },
         {
           path: '/services/:id',
           Component: ServiceDetails,
           loader: ({params}) => fetch(`http://localhost:3000/services/${params.id}`),
+        },
+        {
+          path: '/allServices',
+          loader: () => fetch('http://localhost:3000/services'),
+          Component: AllServices,
+        },
+        {
+          path: '/manageService',
+          element: <PrivateRoute><ManageService/></PrivateRoute>
+        },
+        {
+          path: '/bookedService',
+          element: <PrivateRoute><BookedService/></PrivateRoute>
+        },
+        {
+          path: '/serviceToDo',
+          element: <PrivateRoute><ServiceToDo/></PrivateRoute>
         },
         {
           path: '/register',
