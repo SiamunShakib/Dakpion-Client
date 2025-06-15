@@ -7,7 +7,7 @@ import { AuthContext } from "../../AuthContext";
 const Login = () => {
 
     const navigate = useNavigate();
-    const { loginUser} = use(AuthContext);
+    const { loginUser, loginWithGoogle} = use(AuthContext);
 
     const handleLogin = e =>{
       e.preventDefault();
@@ -34,23 +34,21 @@ const Login = () => {
     }
 
 
-    // const handleGoogleLogin = () =>{
-    //   loginWithGoogle()
-    //   .then(() =>{
-    //     Swal.fire({
-    //               position: "center",
-    //               icon: "success",
-    //               title: "Login with Google Successful",
-    //               showConfirmButton: false,
-    //               timer: 1500,
-    //                 });
-    //   navigate('/')
-    // }).catch(() => {
+    const handleGoogleLogin = () =>{
+      loginWithGoogle()
+      .then(() =>{
+        Swal.fire({
+                  position: "center",
+                  icon: "success",
+                  title: "Login with Google Successful",
+                  showConfirmButton: false,
+                  timer: 1500,
+                    });
+      navigate('/')
+    }).catch(() => {
       
-    // })
-    // }
-
-   
+    })
+    }
     
 
   return (
@@ -85,11 +83,15 @@ const Login = () => {
             <button className="btn btn-neutral mt-4" type="submit">
               Login
             </button>
-            
+             <fieldset className="border-t border-gray-400 mt-3">
+              <legend className="text-lg font-semibold px-2 text-center">
+                or
+              </legend>
+            </fieldset>
           </form>
-          {/* <button className="btn mt-4" onClick={handleGoogleLogin} >
+          <button className="btn mt-4" onClick={handleGoogleLogin} >
                Login with Google
-            </button>    */}
+            </button>   
             <p className="mt-3">
               Don't have an account?{" "}
               <Link to="/register">

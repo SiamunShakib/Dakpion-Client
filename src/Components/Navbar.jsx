@@ -41,8 +41,9 @@ const Navbar = () => {
       })
       .catch(() => {});
   };
-    return (
-        <div className="navbar bg-base-100 shadow-sm">
+
+return (
+  <div className="navbar bg-base-100 shadow-sm">
   <div className="navbar-start">
     <div className="dropdown">
       <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -59,20 +60,19 @@ const Navbar = () => {
   </div>
   <div className="navbar-end">
     {user ? 
-               <div className="flex  items-center gap-2 group relative mr-2 ml-3">
-                  <NavLink onClick={handleLogout} to="/auth/login" className="rounded-md text-white w-full py-2  bg-[#FF9898] hover:opacity-90 transition btn btn-sm"> Log Out</NavLink>
-                </div> : 
-                (<div className="flex">
-                {/* <NavLink
-                className="py-1 px-2  font-bold bg-[#FF9898] text-white mx-2 btn btn-sm"
-                to="/auth/signup">Sign Up
-              </NavLink> */}
-              <NavLink
-                to="/login"
-                className=" py-2 btn-sm bg-[#FF9898] text-white  btn ">Login
-              </NavLink>
-            </div>
-            )}
+        <div className="flex  items-center gap-2 group relative mr-2 ml-3">
+          <NavLink onClick={handleLogout} to="/auth/login" className="rounded-md text-white w-full py-2  bg-[#FF9898] hover:opacity-90 transition btn btn-sm"> Log Out</NavLink>
+        </div> : 
+        (<div className="flex">
+          {/* <NavLink
+          className="py-1 px-2  font-bold bg-[#FF9898] text-white mx-2 btn btn-sm"
+          to="/auth/signup">Sign Up
+          </NavLink> */}
+          <NavLink
+            to="/login" className=" py-2 btn-sm bg-[#FF9898] text-white  btn ">Login
+          </NavLink>
+        </div>
+        )}
   </div>
 </div>
     );
