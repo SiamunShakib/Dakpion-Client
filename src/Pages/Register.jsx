@@ -6,20 +6,20 @@ import { AuthContext } from "../../AuthContext";
 
 const Register = () => {
   // const { createUser, setUser, updateUser, loginWithGoogle } = use(AuthContext);
-  const { createUser , loginWithGoogle, updateUser } = use(AuthContext);
+  const { createUser , loginWithGoogle, updateUser, setUser} = use(AuthContext);
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state || '/';
+  const from = location.state?.from?.pathname || '/';
 
   const handleCreateUser = (e) => {
     e.preventDefault();
     const form = e.target;
-    // const {email,  password, ...rest } = Object.fromEntries(formData.entries());
        const formData = new FormData(form);
-    const {email,  password } = Object.fromEntries(formData.entries());
+    const {email,  password, ...rest } = Object.fromEntries(formData.entries());
+    // const {email,  password } = Object.fromEntries(formData.entries());
  
     console.log(formData)
-    // const user = {email, ...rest}
+    const currentUser = {email, ...rest}
 
     createUser(email, password)
       .then(() => {
@@ -28,31 +28,31 @@ const Register = () => {
           displayName: formData.get('name'), 
           photoURL: formData.get('photo')
         })
-      //   .then(() => {
-      //      // save profile info into DB
-      //   fetch("https://nest-mate-server-two.vercel.app/users", {
-      //     method: "POST",
-      //     headers: { "content-type": "application/json" },
-      //     body: JSON.stringify(user),
-      //   })
-      //     .then((res) => res.json())
-      //     .then((data) => {
-      //       if (data.insertedId) {
-      //         setUser({user});
-      //         Swal.fire({
-      //           position: "top-end",
-      //           icon: "success",
-      //           title: "Your account is created",
-      //           showConfirmButton: false,
-      //           timer: 1500,
-      //         });
-      //         navigate(from, {replace: true});
-      //       }
-      //     });
-      // })
-      // .catch((error) => {
-      //    Swal.fire("Error", "Google login failed", error);
-      // });
+        .then(() => {
+           // save profile info into DB
+        fetch("http://localhost:3000/users", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(currentUser),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.insertedId) {
+              setUser({currentUser});
+              Swal.fire({
+                position: "top-end",
+                icon: "success",
+                title: "Your account is created",
+                showConfirmButton: false,
+                timer: 1500,
+              });
+              navigate(from, {replace: true});
+            }
+          });
+      })
+      .catch((error) => {
+         Swal.fire("Error", "Google login failed", error);
+      });
           
         })
         

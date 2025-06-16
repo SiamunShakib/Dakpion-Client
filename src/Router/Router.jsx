@@ -12,6 +12,7 @@ import ManageService from "../Pages/ManageService";
 import BookedService from "../Pages/BookedService";
 import ServiceToDo from "../Pages/ServiceToDo";
 import AllServices from "../Pages/AllServices";
+// import { preinit } from "react-dom";
 
 
 const Router = createBrowserRouter([
@@ -30,7 +31,8 @@ const Router = createBrowserRouter([
         },
         {
           path: '/services/:id',
-          Component: ServiceDetails,
+          // Component: ServiceDetails,
+          element: <PrivateRoute><ServiceDetails/></PrivateRoute>,
           loader: ({params}) => fetch(`http://localhost:3000/services/${params.id}`),
         },
         {

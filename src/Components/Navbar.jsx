@@ -59,6 +59,15 @@ return (
     </ul>
   </div>
   <div className="navbar-end">
+    <div>
+       {user && (
+                <NavLink to='/profile' className='flex items-center gap-2 group relative mr-4 ml-3'>
+                  
+                  <img className="w-10 h-10 border-[#F3454F] border-1 rounded-full p-1" src={user.photoURL} alt="Profile" /> 
+                
+                </NavLink>
+              )}
+    </div>
     {user ? 
         <div className="flex  items-center gap-2 group relative mr-2 ml-3">
           <NavLink onClick={handleLogout} to="/auth/login" className="rounded-md text-white w-full py-2  bg-[#FF9898] hover:opacity-90 transition btn btn-sm"> Log Out</NavLink>
