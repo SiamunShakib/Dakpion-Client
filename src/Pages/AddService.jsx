@@ -13,8 +13,11 @@ const AddService = () => {
     const formData = new FormData(form);
     const newService = Object.fromEntries(formData.entries());
 
+    console.log(newService)
+
     newService.providerName = user?.displayName || 'unKnown';
     newService.providerImage = user?.photoURL || '';
+    newService.providerEmail = user?.email || '';
     
 
     // send service to db

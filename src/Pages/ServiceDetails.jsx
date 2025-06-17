@@ -1,8 +1,8 @@
-import React, { useContext, useState } from 'react';
-import { useLoaderData } from 'react-router';
-import { AuthContext } from '../../AuthContext';
-import Swal from 'sweetalert2';
-import { Helmet } from 'react-helmet-async';
+import React, { useContext, useState } from "react";
+import { useLoaderData } from "react-router";
+import { AuthContext } from "../../AuthContext";
+import Swal from "sweetalert2";
+import { Helmet } from "react-helmet-async";
 
 const ServiceDetails = () => {
   const service = useLoaderData();
@@ -12,7 +12,7 @@ const ServiceDetails = () => {
   const handleBooking = (e) => {
     e.preventDefault();
     const form = e.target;
-    const booking = {
+    const bookedService = {
       serviceId: service._id,
       serviceName: service.name,
       serviceImage: service.image,
@@ -23,18 +23,26 @@ const ServiceDetails = () => {
       date: form.date.value,
       instruction: form.instruction.value,
       price: service.price,
-      serviceStatus: 'pending'
+      serviceStatus: "pending",
     };
 
-    fetch('http://localhost:3000/bookings', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(booking),
+        // send service to db
+    fetch("http://localhost:3000/bookedService", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(bookedService),
     })
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.insertedId || data.success) {
-          Swal.fire('Booked!', 'Your service is pending confirmation.', 'success');
+          Swal.fire({
+            title: 'Booked!',
+            text: 'Your service is pending confirmation.',
+            icon: 'success',
+            showConfirmButton: false,
+            timer: 1500,
+        }
+          );
           setShowModal(false);
         }
       });
@@ -60,24 +68,25 @@ const ServiceDetails = () => {
       </div>
 
       {/* Service Content */}
-      <img src={service.image} alt={service.name} className="w-full h-64 object-cover rounded-lg mb-4" />
+      <img
+        src={service.image}
+        alt={service.name}
+        className="w-full h-64 object-cover rounded-lg mb-4"
+      />
       <h1 className="text-3xl font-bold mb-2">{service.name}</h1>
       <p className="text-gray-700 mb-4">{service.description}</p>
 
       <div className="flex justify-between items-center">
         <p className="text-xl font-bold text-purple-700">BDT {service.price}</p>
-        <button
-          className="btn btn-primary"
-          onClick={() => setShowModal(true)}
-        >
+        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
           Book Now
         </button>
       </div>
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 z-50 flex justify-center items-center">
-          <div className="bg-white p-6 rounded-lg w-full max-w-2xl relative">
+        <div className="fixed inset-0 bg-opacity-40 z-50 flex justify-center items-center backdrop-blur-xs bg-black/40">
+          <div className=" p-6 rounded-lg w-full max-w-2xl relative bg-white/50 backdrop-blur-xl shadow-lg">
             <button
               className="absolute top-2 right-2 text-xl"
               onClick={() => setShowModal(false)}
@@ -87,16 +96,88 @@ const ServiceDetails = () => {
             <h3 className="text-2xl font-semibold mb-4">Book This Service</h3>
 
             <form onSubmit={handleBooking} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <input type="text" readOnly name="serviceId" value={service._id} className="input input-bordered" />
-                <input type="text" readOnly name="serviceName" value={service.name} className="input input-bordered" />
-                <input type="text" readOnly name="serviceImage" value={service.image} className="input input-bordered" />
-                <input type="text" readOnly name="providerEmail" value={service.providerEmail} className="input input-bordered" />
-                <input type="text" readOnly name="providerName" value={service.providerName} className="input input-bordered" />
-                <input type="text" readOnly name="userEmail" value={user?.email} className="input input-bordered" />
-                <input type="text" readOnly name="userName" value={user?.displayName} className="input input-bordered" />
-                <input type="date" name="date" className="input input-bordered" required />
-              </div>
+              
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="label">Service ID</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="serviceId"
+                      value={service._id}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Service Name</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="serviceName"
+                      value={service.name}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Service Image</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="serviceImage"
+                      value={service.image}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Provider Email</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="providerEmail"
+                      value={service.providerEmail}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Provider Name</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="providerName"
+                      value={service.providerName}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Your Email</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="userEmail"
+                      value={user?.email}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Your Name</label>
+                    <input
+                      type="text"
+                      readOnly
+                      name="userName"
+                      value={user?.displayName}
+                      className="input input-bordered w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="label">Booking Date</label>
+                    <input
+                      type="date"
+                      name="date"
+                      className="input input-bordered w-full"
+                      required
+                    />
+                  </div>
+                </div>
               <textarea
                 name="instruction"
                 rows="3"
@@ -110,7 +191,9 @@ const ServiceDetails = () => {
                 value={`BDT ${service.price}`}
                 className="input input-bordered w-full"
               />
-              <button type="submit" className="btn btn-success w-full">Purchase</button>
+              <button type="submit" className="btn btn-success w-full">
+                Purchase
+              </button>
             </form>
           </div>
         </div>

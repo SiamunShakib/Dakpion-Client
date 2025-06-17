@@ -31,7 +31,6 @@ const Router = createBrowserRouter([
         },
         {
           path: '/services/:id',
-          // Component: ServiceDetails,
           element: <PrivateRoute><ServiceDetails/></PrivateRoute>,
           loader: ({params}) => fetch(`http://localhost:3000/services/${params.id}`),
         },
@@ -42,14 +41,17 @@ const Router = createBrowserRouter([
         },
         {
           path: '/manageService',
+          loader: () => fetch('http://localhost:3000/services'),
           element: <PrivateRoute><ManageService/></PrivateRoute>
         },
         {
           path: '/bookedService',
+          loader: () => fetch('http://localhost:3000/bookedService'),
           element: <PrivateRoute><BookedService/></PrivateRoute>
         },
         {
           path: '/serviceToDo',
+          loader: () => fetch('http://localhost:3000/bookedService'),
           element: <PrivateRoute><ServiceToDo/></PrivateRoute>
         },
         {
