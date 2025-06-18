@@ -2,7 +2,8 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <footer className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10">
+    <div className="bg-neutral">
+      <footer className="footer sm:footer-horizontal text-neutral-content p-10 w-11/12 xl:w-5/6 mx-auto">
       <aside>
         <svg
           width="50"
@@ -60,6 +61,7 @@ const Footer = () => {
         </div>
       </nav>
     </footer>
+    </div>
   );
 };
 

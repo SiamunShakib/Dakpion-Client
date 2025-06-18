@@ -6,9 +6,15 @@ import Footer from '../Components/Footer';
 const RootLayouts = () => {
     return (
         <div className='min-h-screen flex flex-col'>
-            <Navbar></Navbar>
-            <main className='flex-grow'><Outlet></Outlet></main>
-            <Footer></Footer>
+            <div>
+                <Navbar></Navbar>
+            </div>
+            <main className='flex-grow w-11/12 md:w-5/6 mx-auto'>
+                <Outlet></Outlet>
+            </main>
+            <div>
+                <Footer></Footer>
+            </div>
         </div>
     );
 };
