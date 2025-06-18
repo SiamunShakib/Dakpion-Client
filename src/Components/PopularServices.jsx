@@ -24,11 +24,13 @@ const PopularServices = ({services}) => {
             </div>
           </div>
 
+
+
           <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {displayedService?.map((service, index) => (
+            {displayedService?.map((service) => (
               <div
                 key={service._id}
-                className={`relative flex flex-col md:flex-row ${index % 2 === 1 ? 'md:flex-row-reverse' : ''} bg-white backdrop-blur-lg  rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] overflow-hidden group transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:scale-[1.02]`}
+                className="relative flex flex-col md:flex-row bg-white backdrop-blur-lg  rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] overflow-hidden group transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:scale-[1.02]"
               >
 
                 {/* Left big image */}
@@ -38,7 +40,21 @@ const PopularServices = ({services}) => {
                     alt={service.name}
                     className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
                   />
+
+                  {/* Service Provider */}
+                  <div className="absolute bottom-4 left-4 flex items-center gap-3 bg-white/20 backdrop-blur-xs px-2 py-2 rounded-full shadow-md">
+                    <img
+                      src={service.providerImage || 'https://i.ibb.co/PvTtyb2t/free-user-icon-3296-thumb.png'}
+                      alt={service.providerName}
+                      className="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-400"
+                    />
+                    <div>
+                      <p className="text-sm font-bold ">{service.providerName}</p>
+                      <p className="text-xs text-gray-500">Service Provider</p>
+                    </div>
+                  </div>
                 </div>
+
 
                 {/* Right content */}
                 <div className="md:w-1/2 w-full p-6 flex flex-col justify-between relative z-10">
@@ -47,13 +63,11 @@ const PopularServices = ({services}) => {
                       {service.name}
                     </h3>
                     <p className="text-gray-500 text-sm">
-                      Service ID: <span className="text-gray-400">{service._id}</span>
+                      {service.description.length > 100 ? service.description.slice(0, 100) + '...' : service.description}
                     </p>
 
                     <div className="flex flex-wrap gap-3 mt-2">
-                      <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-blue-100 text-blue-600 font-semibold text-sm">
-                        <FaMapMarkerAlt className="text-base" /> {service.area}
-                      </span>
+
                       <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-green-100 text-green-600 font-semibold text-sm">
                         <FaMoneyBillWave className="text-base" /> {service.price} BDT
                       </span>
