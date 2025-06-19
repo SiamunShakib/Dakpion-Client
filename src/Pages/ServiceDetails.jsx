@@ -18,6 +18,7 @@ const ServiceDetails = () => {
       serviceId: service._id,
       serviceName: service.name,
       serviceImage: service.image,
+      customerImage: user.photoURL,
       providerEmail: service.providerEmail,
       providerName: service.providerName,
       userEmail: user?.email,
