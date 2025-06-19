@@ -13,7 +13,7 @@ const AllServices = () => {
             <div className="inline-flex items-center gap-2 px-4 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
             </div>
 
-            {/* Section Heading with Gradient Bar */}
+            {/* Section Heading  */}
             <div className="flex items-center gap-4">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
               <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
