@@ -3,6 +3,7 @@ import { AuthContext } from "../../AuthContext";
 import Swal from "sweetalert2";
 import { Helmet } from "react-helmet-async";
 import { use } from "react";
+import { FiAlignLeft, FiDollarSign, FiImage, FiMapPin, FiPlusCircle, FiSend, FiTag } from "react-icons/fi";
 
 const AddService = () => {
   const { user } = use(AuthContext);
@@ -42,105 +43,103 @@ const AddService = () => {
     })
   };
 
+  const inputs = [
+  { label: "Service Name", name: "name", type: "text", icon: <FiTag /> },
+  { label: "Service Area", name: "area", type: "text", icon: <FiMapPin /> },
+  { label: "Price (BDT)", name: "price", type: "number", icon: <FiDollarSign /> },
+  { label: "Image URL", name: "image", type: "url", icon: <FiImage /> },
+];
+
+
   return (
-    <div className="p-2 md:p-4 pb-6 my-10 md:my-20 rounded-lg shadow-2xl">
-      <Helmet>
-        <title>Dakpion | Add Service</title>
-      </Helmet>
-      <div className="py-6 md:py-10 text-center">
-        <h1 className="text-3xl md:text-5xl font-semibold">Add a Service</h1>
-      </div>
-
-      <div>
-        <form
-          onSubmit={handleAddService}
-          className="max-w-3xl mx-auto p-6 bg-white shadow-xl rounded-2xl space-y-6"
-        >
-             {/* Service Name */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Service Name
-            </label>
-            <input
-              type="text"
-              name="name"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring focus:ring-pink-200"
-              placeholder="Enter service name"
-              required
-            />
-          </div>
-
-        
-          {/* Service Area */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Service Area
-            </label>
-            <input
-              type="text"
-              name="area"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring focus:ring-pink-200"
-              placeholder="e.g. Dhanmondi, Dhaka"
-              required
-            />
-          </div>
-
-            {/* Price */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Price (BDT)
-            </label>
-            <input
-              type="text"
-              name="price"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring focus:ring-pink-200"
-              placeholder="e.g. 1500"
-              required
-            />
-          </div>
-
-
-          {/* Image URL */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Image URL
-            </label>
-            <input
-              type="url"
-              name="image"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring focus:ring-pink-200"
-              placeholder="https://example.com/image.jpg"
-              required
-            />
-          </div>
-
-         
-
-          {/* Description */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700">
-              Description
-            </label>
-            <textarea
-              name="description"
-              rows="4"
-              className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring focus:ring-pink-200"
-              placeholder="Write a short description about the service"
-              required
-            />
-          </div>
-
-          {/* Submit Button */}
-          <div>
-            <input
-              type="submit"
-              value="Add Service"
-              className="w-full bg-pink-500 text-white py-3 rounded-lg hover:bg-pink-600 transition font-semibold cursor-pointer"
-            />
-          </div>
-        </form>
-      </div>
+<div className="flex items-center justify-center p-4 font-sans">
+  {/* Modern Card with Soft Shadows & Subtle Border */}
+  <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg overflow-hidden my-10">
+    {/* Gradient Header */}
+    <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-center">
+      <h2 className="text-2xl font-semibold text-white tracking-tight">
+        Add New Service
+      </h2>
+      <p className="text-blue-100 text-sm mt-1">Fill in the details below</p>
     </div>
+
+    <form onSubmit={handleAddService} className="p-6 space-y-5">
+      {inputs.map(({ label, name, type, icon }) => (
+        <div key={name} className="relative group">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-indigo-500 transition-colors">
+            {icon}
+          </div>
+          
+          <input
+            type={type}
+            name={name}
+            placeholder=" "
+            required
+            className="peer w-full bg-gray-50 border-b border-gray-200 py-3 pl-10 pr-3 text-gray-700 placeholder-transparent
+              focus:border-indigo-500 focus:outline-none focus:ring-0 transition-all duration-200
+              hover:bg-gray-100 rounded-t-md"
+          />
+          <label
+            htmlFor={name}
+            className="absolute left-10 text-gray-500 cursor-text select-none text-sm
+              peer-placeholder-shown:text-base peer-placeholder-shown:top-3
+              peer-not-placeholder-shown:-top-3 peer-not-placeholder-shown:text-xs
+              peer-focus:-top-3 peer-focus:text-xs
+              transition-all duration-200"
+            >
+          {label}
+          </label>
+        </div>
+      ))}
+
+      {/* Textarea  */}
+      <div className="relative group">
+        <div className="absolute left-3 top-4 text-gray-400 group-focus-within:text-indigo-500">
+          <FiAlignLeft />
+        </div>
+        <textarea
+          name="description"
+          rows={3}
+          placeholder=" "
+          required
+          className="peer w-full bg-gray-50 border-b border-gray-200 py-3 pl-10 pr-3 text-gray-700 placeholder-transparent
+            focus:border-indigo-500 focus:outline-none focus:ring-0 transition-all duration-200
+            hover:bg-gray-100 rounded-t-md resize-none"
+        />
+        <label
+          htmlFor="description"
+          className="absolute left-10 top-4 text-gray-500 cursor-text select-none
+            peer-placeholder-shown:text-base peer-placeholder-shown:translate-y-0
+            peer-focus:-top-3 peer-focus:text-xs peer-focus:text-indigo-600 transition-all duration-200"
+        >
+          Description
+        </label>
+      </div>
+
+      {/* Submit Button  */}
+
+      <button
+          type="submit"
+          className="w-full py-4 px-6 mt-6 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600
+            text-white font-bold text-lg tracking-wide shadow-lg relative overflow-hidden
+            transition-all duration-500 hover:shadow-indigo-500/50 hover:scale-[1.02]
+            focus:outline-none focus:ring-4 focus:ring-indigo-500/40 group"
+        >
+          <span className="relative z-10 flex items-center justify-center gap-2">
+            <FiPlusCircle className="text-xl animate-pulse group-hover:animate-none" />
+            Add Service
+          </span>
+          <span className="absolute inset-0 bg-gradient-to-r from-indigo-700 to-purple-700 opacity-0 
+            group-hover:opacity-100 transition-opacity duration-300"></span>
+          <span className="absolute top-0 left-0 w-full h-0.5 bg-white/30 group-hover:h-full 
+            group-hover:opacity-10 transition-all duration-700"></span>
+        </button>
+    </form>
+  </div>
+</div>
+
+
+
   );
 };
 
