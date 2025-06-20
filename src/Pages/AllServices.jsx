@@ -46,8 +46,8 @@ const AllServices = () => {
           </h3>
           
           <p className="text-gray-700 text-base mb-4 leading-relaxed">
-            {service.description.length > 150
-              ? service.description.slice(0, 150) + "..."
+            {service.description.length > 100
+              ? service.description.slice(0, 100) + "..."
               : service.description}
           </p>
             <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-green-100 text-green-600 font-semibold text-sm mb-4 w-fit">
@@ -58,7 +58,7 @@ const AllServices = () => {
         {/* Provider info */}
         <div className="flex items-center gap-4 border-t border-gray-200 pt-4">
           <img
-            src={service.providerImage}
+            src={service.providerImage || 'https://i.ibb.co/PvTtyb2t/free-user-icon-3296-thumb.png'}
             alt={service.providerName}
             className="w-12 h-12 rounded-full object-cover ring-2 ring-purple-600 transition-transform duration-300 group-hover:scale-110"
           />
