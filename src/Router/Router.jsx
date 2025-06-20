@@ -12,6 +12,7 @@ import ManageService from "../Pages/ManageService";
 import BookedService from "../Pages/BookedService";
 import ServiceToDo from "../Pages/ServiceToDo";
 import AllServices from "../Pages/AllServices";
+import Error from "../Pages/Error";
 // import { preinit } from "react-dom";
 
 
@@ -19,6 +20,7 @@ const Router = createBrowserRouter([
   {
     path: "/",
     Component: RootLayouts, 
+    errorElement: <Error></Error>,
     children: [
         {
             index: true,

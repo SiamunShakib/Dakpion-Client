@@ -1,3 +1,27 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+--color-primary: #403f3f;      
+--color-secondary: #ff667a;    
+--color-base-200: #03001C;     
+--color-base-300: #1f1f1f;     
+--color-base-400: #e7e7e7e;     
+--color-accent: #a3a2a2;  
+
+}
+
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: #FF9898 !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 1.5rem !important;
+}
