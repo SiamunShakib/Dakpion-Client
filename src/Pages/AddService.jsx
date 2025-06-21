@@ -33,7 +33,7 @@ const AddService = () => {
         if (data.insertedId || data.success) {
         Swal.fire({
             title: 'Success!',
-            text: 'Room added successfully!',
+            text: 'Service added successfully!',
             icon: 'success',
             showConfirmButton: false,
             timer: 1500,
@@ -52,8 +52,8 @@ const AddService = () => {
 
 
   return (
-<div className="flex items-center justify-center p-4 font-sans">
-  {/* Modern Card with Soft Shadows & Subtle Border */}
+<div className="flex items-center justify-center p-4 ">
+  
   <div className="w-full max-w-2xl bg-base-200 rounded-xl shadow-lg overflow-hidden my-10">
     {/* Gradient Header */}
     <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-center">

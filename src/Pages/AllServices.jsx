@@ -1,28 +1,69 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { FaArrowRight, FaMoneyBillWave, FaSearch } from 'react-icons/fa';
-import { Link, useLoaderData } from 'react-router';
+import { Link } from 'react-router';
+import axios from 'axios';
 
 const AllServices = () => {
-    const allServices = useLoaderData();
-    console.log(allServices.length)
+    // const allServices = useLoaderData();
+    const [search, setSearch] = useState('')
+    const [services, setServices] = useState([]);
+
+    // initial fetch using axios
+    useEffect(() => {
+      axios.get('http://localhost:3000/services')
+      .then( res => {
+        setServices(res.data);
+      })
+      .catch(error => {
+        console.log(error('failed to fetch service', error))
+      });
+    },[])
+
+
+     const handleSearch = (e) => {
+        const value = e.target.value;
+        setSearch(value);
+
+        axios.get(`http://localhost:3000/searchServices?q=${value}`)
+        .then(res => setServices(res.data))
+        .catch(error => console.error('search failed', error))
+      }
     return (
 
 <div className="max-w-6xl mx-auto space-y-12 px-6 py-12">
    <div className="mb-16">
-            {/* Tag + Icon */}
-            <div className="inline-flex items-center gap-2 px-4 mt-10 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
-            </div>
+      {/* Tag + Icon */}
+        <div className="inline-flex items-center gap-2 px-4 mt-10 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
+        </div>
 
-            {/* Section Heading  */}
-            <div className="flex items-center gap-4">
-              <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
-                All <span className="text-indigo-600">Services</span>
-              </h2>
-            </div>
+        {/* Section Heading  */}
+        <div className="flex items-center gap-4">
+          <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
+            <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
+              All <span className="text-indigo-600">Services</span>
+            </h2>
           </div>
+        </div>
+
+        {/* search bar */}
+        <div className="w-full max-w-xl mx-auto mb-10 relative">
+          <input 
+            type="text" 
+            placeholder="Search Services..." 
+            className="w-full px-5 py-3 pr-10 rounded-xl border-2 border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 shadow-lg transition-all duration-200 outline-none"
+            value={search} 
+            onChange={handleSearch} 
+          />
+        </div>
   
-  {allServices?.map((service) => (
+
+  {/* service card */}
+  {
+    search && services.length === 0 &&(
+      <p className='text -xl mx-auto'>No Service found</p>
+    )
+  }
+  {services?.map((service) => (
     <div
       key={service._id}
       className="flex flex-col md:flex-row bg-base-200 rounded-2xl shadow-md transition-shadow duration-300 transform hover:-translate-y-1 hover:shadow-lg group"

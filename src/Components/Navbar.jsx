@@ -11,7 +11,7 @@ const Navbar = () => {
   const { user, logOut } = use(AuthContext);
   const navigate = useNavigate();
 
-  const links = (
+const links = (
     <>
       <li>
         <NavLink to="/" className={({isActive}) => isActive ? "text-pink-500 underline underline-offset-4 font-bold"

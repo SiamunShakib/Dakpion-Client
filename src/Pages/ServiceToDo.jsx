@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import { useLoaderData } from 'react-router';
 import { AuthContext } from '../../AuthContext';
 import { SlCalender } from 'react-icons/sl';
+import Swal from 'sweetalert2';
 
 const ServiceToDo = () => {
 
@@ -10,6 +11,33 @@ const ServiceToDo = () => {
     const providerBooking = toDoServices?.filter((booking)=> booking.providerEmail === user?.email);
     
     console.log(providerBooking.length)
+
+    const handleStatusChange = (id, newStatus) => {
+      fetch(`http://localhost:3000/bookedService/${id}/status`, {
+        method: 'PATCH',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({status: newStatus})
+      })
+      .then((res) => res.json())
+      .then(data => {
+        if (data.modifiedCount > 0) {
+          Swal.fire({
+            icon: 'success',
+            title: 'Status Updated!',
+            text: `Service marked as "${newStatus}"`,
+            timer: 1500,
+            showConfirmButton: false,
+          });
+        }
+      })
+      .catch(() => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error!',
+          text: 'Failed to update status.',
+        });
+    });
+    }
 
     return (
          <div className=" mx-auto my-10 md:my-20">
@@ -92,11 +120,12 @@ const ServiceToDo = () => {
           <label className="text-sm text-gray-400 block mb-1">Update Service Status</label>
           <select
             value={booking.serviceStatus}
-            // onChange={(e) => handleStatusChange(booking._id, e.target.value)}
+            onChange={(e) => handleStatusChange(booking._id, e.target.value)}
             className="w-full bg-white/10 text-pink-500 border border-white/30 backdrop-blur-md px-4 py-2 rounded-md shadow focus:outline-none focus:ring-2 focus:ring-pink-400 transition"
           >
             <option value="pending">Pending</option>
             <option value="confirmed">Confirmed</option>
+            <option value='delivered'>Delivered</option>
             <option value="cancelled">Cancelled</option>
           </select>
         </div>

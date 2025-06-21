@@ -2,16 +2,53 @@ import React, { use } from "react";
 import { useLoaderData } from "react-router";
 import { AuthContext } from "../../AuthContext";
 import { SlCalender } from "react-icons/sl";
+import { IoLogOutOutline } from "react-icons/io5";
+import { Helmet } from "react-helmet-async";
+import Swal from "sweetalert2";
 
 const BookedService = () => {
   const bookedService = useLoaderData();
   const {user} = use(AuthContext);
-
+  // const [review, setReview] = useState();
   const userBooking = bookedService?.filter((booking)=> booking.userEmail === user?.email);
+
+  const handleReview = e => {
+    e.preventDefault();
+    const form = e.target;
+    const reviewText = form.review.value;
+    const userName = user.displayName;
+    const userEmail = user.email;
+    const userPhoto = user.photoURL;
+    const review = ({reviewText, userName, userEmail, userPhoto})
+    console.log(review)
+
+    // send review to database
+    fetch('http://localhost:3000/reviews', {
+      method: 'POST',
+      headers: {'content-Type':'application/json'},
+      body: JSON.stringify(review)
+    })
+    .then(res => res.json())
+        .then(() =>{
+            Swal.fire({
+                title: 'Success!',
+                text: 'Review Posted successfully!',
+                icon: 'success',
+                showConfirmButton: false,
+                timer: 1500,
+            });
+            form.reset(); 
+          }
+        )
+  }
+
 
 
   return (
     <div className=" mx-auto my-10 md:my-15">
+        <Helmet>
+          <title>Dakpion | Booked Service</title>
+        </Helmet>
         {/* Section Heading  */}
             <div className="flex items-center gap-4 ml-5 mb-5">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
@@ -53,12 +90,14 @@ const BookedService = () => {
 
                   {/* service status */}
                   <span
-                    className={`absolute top-4 right-4 px-4 py-1 text-xs font-bold rounded-full border shadow-xl ${
+                    className={`absolute top-4 right-4 px-4 py-1 text-md font-bold rounded-full border shadow-xl ${
                       booking.serviceStatus === "confirmed"
                         ? "border-green-400 text-green-500 bg-green-400/10"
                         : booking.serviceStatus === "pending"
                         ? "border-yellow-400 text-yellow-600 bg-yellow-400/30"
-                        : "border-red-400 text-red-500 bg-red-400/10"
+                        : booking.serviceStatus === "delivered"
+                        ? "border-white text-white bg-white/50"
+                        : "border-red-400 text-red-500 bg-red-400/20"
                     }`}
                   >
                     {booking.serviceStatus.toUpperCase()}
@@ -81,7 +120,8 @@ const BookedService = () => {
                   </div>
 
                   {/* Provider Info */}
-                  <div className="flex items-center gap-4">
+                 
+                    <div className="flex items-center gap-4">
                     <div className="relative">
                       <img
                         src={
@@ -98,7 +138,20 @@ const BookedService = () => {
                       <p className="text-sm font-bold text-white">{booking.providerName}</p>
                     </div>
                   </div>
+
+
+                  {/* review section */}
+                  {
+                    booking.serviceStatus === "delivered" && (
+                      <form onSubmit={handleReview} className="join w-full bg-black/50 flex justify-between p-2 rounded-md">
+                      <input type="text" name="review" className="input join-item w-full bg-transparent border-none" placeholder="Enter you Review Here" />
+                      {/* button */}
+                      <input type="submit" value='Post' className="join-item z-10 relative flex items-center  px-5 uppercase tracking-widest text-white bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-700 rounded-lg overflow-hidden transition duration-300 ease-in-out hover:brightness-110 hover:scale-105 text-sm font-semibold "></input>
+                  </form>
+                    )
+                  }
                 </div>
+            
 
                 {/* Bottom border gradient glow */}
                 <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 animate-glow" />
