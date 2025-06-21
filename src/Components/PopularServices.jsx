@@ -30,7 +30,7 @@ const PopularServices = ({services}) => {
             {displayedService?.map((service) => (
               <div
                 key={service._id}
-                className="relative flex flex-col md:flex-row bg-white backdrop-blur-lg  rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] overflow-hidden group transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:scale-[1.02]"
+                className="relative flex flex-col md:flex-row bg-base-200 backdrop-blur-lg  rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.1)] overflow-hidden group transition-all duration-300 hover:shadow-[0_30px_60px_rgba(0,0,0,0.2)] hover:scale-[1.02]"
               >
 
                 {/* Left big image */}
@@ -49,7 +49,7 @@ const PopularServices = ({services}) => {
                       className="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-400"
                     />
                     <div>
-                      <p className="text-sm font-bold ">{service.providerName}</p>
+                      <p className="text-sm font-bold">{service.providerName}</p>
                       <p className="text-xs text-gray-500">Service Provider</p>
                     </div>
                   </div>
@@ -59,10 +59,10 @@ const PopularServices = ({services}) => {
                 {/* Right content */}
                 <div className="md:w-1/2 w-full p-6 flex flex-col justify-between relative z-10 ">
                   <div className="space-y-2 transition-all group-hover:ml-2 transform ease-in-out duration-500 ">
-                    <h3 className="text-2xl font-bold text-gray-800 group-hover:text-indigo-700 transition-colors duration-3000">
+                    <h3 className="text-2xl font-bold text-primary group-hover:text-indigo-400 transition-colors duration-3000">
                       {service.name}
                     </h3>
-                    <p className="text-gray-500 text-sm">
+                    <p className="text-secondary text-sm">
                       {service.description.length > 100 ? service.description.slice(0, 100) + '...' : service.description}
                     </p>
 

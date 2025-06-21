@@ -5,16 +5,12 @@
 @plugin "daisyui/theme" {
   name: "light";
   default: true;
-  /* ok */
   --color-primary: #1d1d2a;
-  /* ok */
   --color-secondary: #000000;
-  /* ok */
   --color-base-200: #F7F7F7;  
-  --color-base-300: #e7e7e7e;
-  --color-base-400: #1f1f1f;
-  --color-base-500: #FF9898;
-  /* ok */
+  --color-base-300: #;
+  --color-base-400: #;
+  --color-base-500: #;
   --color-accent: #DDDDDD;
 }
 
@@ -24,9 +20,9 @@
 --color-primary: #FFFFFF;      
 --color-secondary: #FFFFFF;    
 --color-base-200: #1B1B28;     
---color-base-300: #1f1f1f;     
---color-base-400: #e7e7e7e;
---color-base-500: #FF9898;     
+--color-base-300: #;     
+--color-base-400: #;
+--color-base-500: #;     
 --color-accent: #EAEFEF;  
 
 }
@@ -42,4 +38,26 @@
 .swiper-button-next::after,
 .swiper-button-prev::after {
   font-size: 1.5rem !important;
+}
+
+.swiper-slide {
+  transform: scale(0.85);
+  opacity: 0.5;
+  transition: all 0.4s ease-in-out;
+}
+
+.swiper-slide-active {
+  transform: scale(1.55);
+  opacity: 1;
+  z-index: 10;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  height: 100%;
 }

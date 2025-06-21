@@ -3,6 +3,7 @@ import Slider from '../Components/Slider';
 import PopularServices from '../Components/PopularServices';
 import { useLoaderData } from 'react-router';
 import HowItWorks from '../Components/HowItWorks';
+import Testimonials from '../Components/Testimonials';
 
 const Home = () => {
 
@@ -12,6 +13,7 @@ const Home = () => {
             <Slider></Slider>
             <PopularServices services={services}></PopularServices>
             <HowItWorks></HowItWorks>
+            <Testimonials></Testimonials>
         </div>
     );
 };

@@ -148,12 +148,12 @@ const Navbar = () => {
         </ul>
         
       </div>
-      <img src="/public/img/logo.png" className="h-7 hidden lg:flex" alt="Logo" />
+      <img src="/img/dakpion-logo.png" className="h-13 hidden lg:flex" alt="Logo" />
     </div>
 
     {/* Navbar center */}
    <div className="navbar-center">
-          <img src="/public/img/logo.png" className="h-7 lg:hidden" alt="Logo" />
+          <img src="/img/dakpion-logo.png" className="h-13 lg:hidden" alt="Logo" />
          <div className=" hidden lg:flex">
             <ul className="menu menu-horizontal px-1 gap-6 font-semibold text-white">
               {links}
