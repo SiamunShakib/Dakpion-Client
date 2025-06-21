@@ -54,7 +54,7 @@ const AddService = () => {
   return (
 <div className="flex items-center justify-center p-4 font-sans">
   {/* Modern Card with Soft Shadows & Subtle Border */}
-  <div className="w-full max-w-2xl bg-white rounded-xl shadow-lg overflow-hidden my-10">
+  <div className="w-full max-w-2xl bg-base-200 rounded-xl shadow-lg overflow-hidden my-10">
     {/* Gradient Header */}
     <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-center">
       <h2 className="text-2xl font-semibold text-white tracking-tight">
@@ -75,9 +75,9 @@ const AddService = () => {
             name={name}
             placeholder=" "
             required
-            className="peer w-full bg-gray-50 border-b border-gray-200 py-3 pl-10 pr-3 text-gray-700 placeholder-transparent
+            className="peer w-full bg-white/10 border-b border-gray-200 py-3 pl-10 pr-3 text-secondary placeholder-transparent
               focus:border-indigo-500 focus:outline-none focus:ring-0 transition-all duration-200
-              hover:bg-gray-100 rounded-t-md"
+              hover:bg-white/20 rounded-t-md"
           />
           <label
             htmlFor={name}
@@ -102,9 +102,9 @@ const AddService = () => {
           rows={3}
           placeholder=" "
           required
-          className="peer w-full bg-gray-50 border-b border-gray-200 py-3 pl-10 pr-3 text-gray-700 placeholder-transparent
+          className="peer w-full bg-white/10 border-b border-gray-200 py-3 pl-10 pr-3 text-secondary placeholder-transparent
             focus:border-indigo-500 focus:outline-none focus:ring-0 transition-all duration-200
-            hover:bg-gray-100 rounded-t-md resize-none"
+            hover:bg-white/20 rounded-t-md resize-none"
         />
         <label
           htmlFor="description"

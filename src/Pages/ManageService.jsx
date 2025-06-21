@@ -81,7 +81,7 @@ const ManageService = () => {
            {/* Section Heading with Gradient Bar */}
             <div className="flex items-center gap-4 mb-10">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 Manage Your  <span className="text-indigo-600">Services</span>
               </h2>
             </div>
@@ -93,7 +93,7 @@ const ManageService = () => {
   {myServices.map((service) => (
     <div
       key={service._id}
-      className="flex flex-col bg-white rounded-2xl shadow-md transition-shadow duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
+      className="flex flex-col bg-base-200 rounded-2xl shadow-md transition-shadow duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
     >
       {/* Image section */}
       <div className="w-full h-56 overflow-hidden rounded-t-2xl bg-gray-100">
@@ -108,7 +108,7 @@ const ManageService = () => {
       {/* Content section */}
       <div className="w-full p-6 flex flex-col justify-between flex-grow relative">
         <div>
-          <h3 className="text-2xl font-semibold text-gray-900 mb-3 cursor-default relative inline-block group-hover:text-indigo-700 transition-colors duration-300">
+          <h3 className="text-2xl font-semibold text-primary mb-3 cursor-default relative inline-block group-hover:text-indigo-700 transition-colors duration-300">
             {service.name}
             <span
               className="block h-1 bg-indigo-700 rounded-full max-w-0 group-hover:max-w-full transition-all duration-500 absolute bottom-0 left-0"
@@ -128,7 +128,7 @@ const ManageService = () => {
             className="w-10 h-10 rounded-full object-cover ring-2 ring-purple-600 transition-transform duration-300 group-hover:scale-110"
           />
           <div>
-            <p className="text-gray-900 font-medium text-sm">
+            <p className="text-primary font-medium text-sm">
               {service.providerName}
             </p>
             <p className="text-purple-600 font-semibold text-xs">

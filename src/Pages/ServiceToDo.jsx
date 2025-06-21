@@ -12,10 +12,10 @@ const ServiceToDo = () => {
     console.log(providerBooking.length)
 
     return (
-         <div className="max-w-5xl mx-auto my-10 md:my-20">
+         <div className=" mx-auto my-10 md:my-20">
             <div className="flex items-center gap-4 mb-10">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 Service <span className="text-indigo-600">To Do</span>
               </h2>
             </div>

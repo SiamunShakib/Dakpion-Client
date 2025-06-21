@@ -18,7 +18,7 @@ const PopularServices = ({services}) => {
             {/* Section Heading with Gradient Bar */}
             <div className="flex items-center gap-4">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 Popular <span className="text-indigo-600">Services</span>
               </h2>
             </div>
@@ -57,8 +57,8 @@ const PopularServices = ({services}) => {
 
 
                 {/* Right content */}
-                <div className="md:w-1/2 w-full p-6 flex flex-col justify-between relative z-10">
-                  <div className="space-y-2 transition-all group-hover:ml-2 transform ease-in-out duration-500">
+                <div className="md:w-1/2 w-full p-6 flex flex-col justify-between relative z-10 ">
+                  <div className="space-y-2 transition-all group-hover:ml-2 transform ease-in-out duration-500 ">
                     <h3 className="text-2xl font-bold text-gray-800 group-hover:text-indigo-700 transition-colors duration-3000">
                       {service.name}
                     </h3>

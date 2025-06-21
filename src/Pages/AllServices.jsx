@@ -10,13 +10,13 @@ const AllServices = () => {
 <div className="max-w-6xl mx-auto space-y-12 px-6 py-12">
    <div className="mb-16">
             {/* Tag + Icon */}
-            <div className="inline-flex items-center gap-2 px-4 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
+            <div className="inline-flex items-center gap-2 px-4 mt-10 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
             </div>
 
             {/* Section Heading  */}
             <div className="flex items-center gap-4">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 All <span className="text-indigo-600">Services</span>
               </h2>
             </div>
@@ -25,7 +25,7 @@ const AllServices = () => {
   {allServices?.map((service) => (
     <div
       key={service._id}
-      className="flex flex-col md:flex-row bg-white rounded-2xl shadow-md transition-shadow duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
+      className="flex flex-col md:flex-row bg-base-200 rounded-2xl shadow-md transition-shadow duration-300 transform hover:-translate-y-1 hover:shadow-lg group"
     >
       {/* Left image */}
       <div className="md:w-1/2 w-full h-64 md:h-auto overflow-hidden rounded-l-2xl bg-gray-100">
@@ -40,12 +40,12 @@ const AllServices = () => {
       {/* Right content */}
       <div className="md:w-1/2 w-full p-8 flex flex-col justify-between relative">
         <div>
-          <h3 className="text-3xl font-semibold text-gray-900 mb-4 cursor-default relative inline-block group-hover:text-indigo-700 transition-colors duration-300">
+          <h3 className="text-3xl font-semibold mb-4 cursor-default relative inline-block group-hover:text-indigo-700 transition-colors duration-300 text-primary">
             {service.name}
             <span className="block h-1 bg-indigo-700 rounded-full max-w-0 group-hover:max-w-full transition-all duration-500 absolute bottom-0 left-0" style={{ bottom: "-6px" }}></span>
           </h3>
           
-          <p className="text-gray-700 text-base mb-4 leading-relaxed">
+          <p className="text-accent text-base mb-4 leading-relaxed">
             {service.description.length > 100
               ? service.description.slice(0, 100) + "..."
               : service.description}

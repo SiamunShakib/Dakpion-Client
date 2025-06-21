@@ -13,9 +13,9 @@ const BookedService = () => {
   return (
     <div className=" mx-auto my-10 md:my-15">
         {/* Section Heading  */}
-            <div className="flex items-center gap-4 ml-5">
+            <div className="flex items-center gap-4 ml-5 mb-5">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
-              <h2 className="text-4xl md:text-5xl font-black text-gray-800 leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 Your Booked <span className="text-indigo-600">Services</span>
               </h2>
             </div>
