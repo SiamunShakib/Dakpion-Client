@@ -1,9 +1,13 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router';
 
 const Error = () => {
     return (
         <div>
+            <Helmet>
+                <title>Dakpion | Error</title>
+            </Helmet>
               <div className='min-h-screen flex flex-col justify-center '>
             <h2 className='mx-auto text-center text-6xl mt-10 font-bold bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-700 bg-clip-text text-transparent'>Page Not Found</h2>
 

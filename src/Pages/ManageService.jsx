@@ -5,6 +5,8 @@ import Swal from 'sweetalert2';
 import { FaEdit, FaMoneyBillWave } from 'react-icons/fa';
 import { GiCrossedBones } from 'react-icons/gi';
 import { MdDeleteOutline } from 'react-icons/md';
+import { Helmet } from 'react-helmet-async';
+import { FaRocket } from 'react-icons/fa6';
 
 const ManageService = () => {
 
@@ -28,7 +30,7 @@ const ManageService = () => {
       confirmButtonText: 'Yes, delete it!',
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/services/${id}`, {
+        fetch(`https://dakpion-server.vercel.app/services/${id}`, {
           method: 'DELETE',
         })
           .then((res) => res.json())
@@ -57,7 +59,7 @@ const ManageService = () => {
             description: form.description.value,
         };
 
-        fetch(`http://localhost:3000/services/${selectedService._id}`, {
+        fetch(`https://dakpion-server.vercel.app/services/${selectedService._id}`, {
             method: 'PUT',
             headers: {'content-type':'application/json'},
             body: JSON.stringify(update)
@@ -78,16 +80,36 @@ const ManageService = () => {
 
     return (
         <div className="max-w-6xl mx-auto p-6 my-10 md:my-20">
-           {/* Section Heading with Gradient Bar */}
+          <Helmet>
+            <title>Dakpion | Manage Service</title>
+          </Helmet>
+           {/* Section Heading */}
             <div className="flex items-center gap-4 mb-10">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
               <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
                 Manage Your  <span className="text-indigo-600">Services</span>
-              </h2>
+              </h2>             
             </div>
 
       {myServices.length === 0 ? (
-        <p className="text-gray-500">You haven't added any services yet.</p>
+        <div className='text-center'>
+          <p className="text-3xl font-bold m-6 text-center mt-30">You haven't added any services yet.</p>
+          <Link
+                                  to="/addService"
+                                  className="relative inline-flex mx-auto items-center gap-3 px-12 py-4 font-bold uppercase tracking-widest text-white
+                                  bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-700
+                                  rounded-lg
+                                  shadow-lg shadow-indigo-900/50
+                                  focus:outline-none focus:ring-4 focus:ring-indigo-500
+                                  overflow-hidden
+                                  transition duration-300 ease-in-out
+                                  hover:brightness-110 hover:scale-105">
+                                  {/* Skewed background accent */}
+                                  <span className="absolute left-0 top-0 h-full w-12 bg-white/20 -skew-x-12 rounded-tr-lg rounded-br-lg pointer-events-none"></span>
+                                   Add A Services
+                                  <FaRocket className="relative text-xl text-white drop-shadow-md" />
+                              </Link>
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2  gap-6">
   {myServices.map((service) => (

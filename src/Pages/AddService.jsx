@@ -14,22 +14,19 @@ const AddService = () => {
     const formData = new FormData(form);
     const newService = Object.fromEntries(formData.entries());
 
-    console.log(newService)
-
     newService.providerName = user?.displayName || 'unKnown';
-    newService.providerImage = user?.photoURL || '';
+    newService.providerImage = user?.photoURL || 'https://i.ibb.co/PvTtyb2t/free-user-icon-3296-thumb.png';
     newService.providerEmail = user?.email || '';
     
 
     // send service to db
-    fetch('http://localhost:3000/services',{
+    fetch('https://dakpion-server.vercel.app/services',{
         method: 'POST',
         headers: {'content-type':'application/json'},
         body: JSON.stringify(newService)
     })
     .then(res => res.json())
     .then(data =>{
-        console.log('after adding user db',data);
         if (data.insertedId || data.success) {
         Swal.fire({
             title: 'Success!',
@@ -53,7 +50,9 @@ const AddService = () => {
 
   return (
 <div className="flex items-center justify-center p-4 ">
-  
+  <Helmet>
+    <title>Dakpion | Add Service</title>
+  </Helmet>
   <div className="w-full max-w-2xl bg-base-200 rounded-xl shadow-lg overflow-hidden my-10">
     {/* Gradient Header */}
     <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-center">

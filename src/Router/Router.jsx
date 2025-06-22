@@ -24,7 +24,7 @@ const Router = createBrowserRouter([
     children: [
         {
             index: true,
-            loader: () => fetch('http://localhost:3000/services'),
+            loader: () => fetch('https://dakpion-server.vercel.app/services'),
             Component: Home,
         },
         {
@@ -34,26 +34,26 @@ const Router = createBrowserRouter([
         {
           path: '/services/:id',
           element: <PrivateRoute><ServiceDetails/></PrivateRoute>,
-          loader: ({params}) => fetch(`http://localhost:3000/services/${params.id}`),
+          loader: ({params}) => fetch(`https://dakpion-server.vercel.app/services/${params.id}`),
         },
         {
           path: '/allServices',
-          loader: () => fetch('http://localhost:3000/services'),
+          loader: () => fetch('https://dakpion-server.vercel.app/services'),
           Component: AllServices,
         },
         {
           path: '/manageService',
-          loader: () => fetch('http://localhost:3000/services'),
+          loader: () => fetch('https://dakpion-server.vercel.app/services'),
           element: <PrivateRoute><ManageService/></PrivateRoute>
         },
         {
           path: '/bookedService',
-          loader: () => fetch('http://localhost:3000/bookedService'),
+          loader: () => fetch('https://dakpion-server.vercel.app/bookedService'),
           element: <PrivateRoute><BookedService/></PrivateRoute>
         },
         {
           path: '/serviceToDo',
-          loader: () => fetch('http://localhost:3000/bookedService'),
+          loader: () => fetch('https://dakpion-server.vercel.app/bookedService'),
           element: <PrivateRoute><ServiceToDo/></PrivateRoute>
         },
         {

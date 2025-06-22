@@ -19,7 +19,6 @@ const Register = () => {
        const formData = new FormData(form);
     const {email,  password, ...rest } = Object.fromEntries(formData.entries());
  
-    console.log(formData)
     const currentUser = {email, ...rest}
 
     createUser(email, password)
@@ -31,7 +30,7 @@ const Register = () => {
         })
         .then(() => {
            // save profile info into DB
-        fetch("http://localhost:3000/users", {
+        fetch("https://dakpion-server.vercel.app/users", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(currentUser),
@@ -82,10 +81,9 @@ const Register = () => {
       <Helmet>
         <title>Dakpion | Register</title>
       </Helmet>
-      <div className="w-full max-w-md bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
+      <div className="w-full max-w-md bg-base-200 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
         <div className="relative h-3 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
           <div className="absolute inset-0 bg-white opacity-10"></div>
-          <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-white rounded-full"></div>
         </div>
 
         <div className="p-8">
@@ -99,14 +97,14 @@ const Register = () => {
                 <div className="w-2 h-2 rounded-full bg-pink-400"></div>
               </div>
             </div>
-            <h1 className="text-3xl font-light text-gray-800 mb-1">Join in Dakpion</h1>
-            <p className="text-gray-500 text-sm">Find you needed Service</p>
+            <h1 className="text-3xl font-semibold text-primary mb-1">Join in Dakpion</h1>
+            <p className="text-primary/50 text-sm">Find you needed Service</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleCreateUser} className="space-y-4">
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-primary/50 flex items-center gap-2">
                 <HiOutlineUser className="text-blue-500" />
                 Full Name
               </label>
@@ -123,7 +121,7 @@ const Register = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-primary/50 flex items-center gap-2">
                 <HiOutlineMail className="text-blue-500" />
                 Email Address
               </label>
@@ -140,7 +138,7 @@ const Register = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-primary/50 flex items-center gap-2">
                 <HiOutlinePhotograph className="text-blue-500" />
                 Photo URL
               </label>
@@ -157,7 +155,7 @@ const Register = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-primary/50 flex items-center gap-2">
                 <HiOutlineKey className="text-blue-500" />
                 Password
               </label>
@@ -199,21 +197,21 @@ const Register = () => {
               <div className="w-full border-t border-gray-200"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="px-3 bg-white text-gray-400 text-xs font-medium">OR JOIN WITH</span>
+              <span className="px-3 bg-base-200 text-gray-400 text-xs font-medium">OR JOIN WITH</span>
             </div>
           </div>
 
           {/* Google Signup Button */}
           <button 
             onClick={handleGoogleLogin}
-            className="w-full py-2.5 px-4 border border-gray-200 hover:border-blue-300 rounded-lg text-gray-700 transition-all duration-200 flex items-center justify-center gap-2 text-sm hover:shadow-sm hover:bg-blue-50"
+            className="w-full py-2.5 px-4 border border-gray-200 hover:border-blue-300 rounded-lg text-primary transition-all duration-200 flex items-center justify-center gap-2 text-sm hover:shadow-sm hover:bg-blue-50"
           >
             <FcGoogle className="text-red-500" />
             Continue with Google
           </button>
 
-          <p className="text-center text-sm text-gray-500 mt-8">
-            Already have a nest?{' '}
+          <p className="text-center text-sm text-primary/50 mt-8">
+            Already have an account?{' '}
             <Link to="/login" className="text-blue-600 font-medium hover:underline flex items-center justify-center gap-1">
               Login now <FaArrowRight className="text-xs" />
             </Link>

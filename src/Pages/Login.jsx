@@ -63,10 +63,9 @@ const Login = () => {
       <Helmet>
         <title>Dakpion | Login</title>
       </Helmet>
-      <div className="w-full max-w-md bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
+      <div className="w-full max-w-md bg-bas rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500">
         <div className="relative h-3 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400">
           <div className="absolute inset-0 bg-white opacity-10"></div>
-          <div className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-white rounded-full"></div>
         </div>
 
         <div className="p-8">
@@ -81,14 +80,14 @@ const Login = () => {
                 <div className="w-2 h-2 rounded-full bg-blue-400"></div>
               </div>
             </div>
-            <h1 className="text-3xl font-light text-gray-800 mb-1">Welcome To Dakpion</h1>
+            <h1 className="text-3xl font-bold text-primary mb-1">Welcome To Dakpion</h1>
             <p className="text-gray-500 text-sm">Find your Needed Service</p>
           </div>
 
           {/* Login Form */}
           <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-secondary flex items-center gap-2">
                 <HiOutlineMail className="text-blue-500" />
                 Email Address
               </label>
@@ -105,7 +104,7 @@ const Login = () => {
             </div>
 
             <div className="space-y-1">
-              <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+              <label className="text-sm font-medium text-secondary flex items-center gap-2">
                 <HiOutlineKey className="text-blue-500" />
                 Password
               </label>
@@ -141,7 +140,7 @@ const Login = () => {
               <div className="w-full border-t border-gray-200"></div>
             </div>
             <div className="relative flex justify-center">
-              <span className="px-3 bg-white text-gray-400 text-xs font-medium">OR CONNECT WITH</span>
+              <span className="px-3 bg-base-200 text-secondary text-xs font-medium">OR CONNECT WITH</span>
             </div>
           </div>
 
@@ -149,13 +148,13 @@ const Login = () => {
           <div className="">
             <button 
               onClick={handleGoogleLogin}
-              className="w-full py-3 px-4 border border-gray-200 hover:border-blue-300 rounded-lg text-gray-700 transition-all duration-200 flex items-center justify-center gap-2 text-sm hover:shadow-sm hover:bg-blue-50">
+              className="w-full py-3 px-4 border border-gray-200 hover:border-blue-300 rounded-lg text-secondary transition-all duration-200 flex items-center justify-center gap-2 text-sm hover:shadow-sm hover:bg-blue-50">
               <FcGoogle /> Connect with Google
             </button>
           </div>
 
           <p className="text-center text-sm text-gray-500 mt-8">
-            Don't have a nest?
+            Don't have an account?
             <Link to="/register" className="text-blue-600 font-medium hover:underline flex items-center justify-center gap-1">
               Create account <FaArrowRight className="text-xs" />
             </Link>

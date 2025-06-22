@@ -3,6 +3,7 @@ import { useLoaderData } from 'react-router';
 import { AuthContext } from '../../AuthContext';
 import { SlCalender } from 'react-icons/sl';
 import Swal from 'sweetalert2';
+import { Helmet } from 'react-helmet-async';
 
 const ServiceToDo = () => {
 
@@ -10,10 +11,10 @@ const ServiceToDo = () => {
     const {user} = use(AuthContext);
     const providerBooking = toDoServices?.filter((booking)=> booking.providerEmail === user?.email);
     
-    console.log(providerBooking.length)
+    // console.log(providerBooking.length)
 
     const handleStatusChange = (id, newStatus) => {
-      fetch(`http://localhost:3000/bookedService/${id}/status`, {
+      fetch(`https://dakpion-server.vercel.app/bookedService/${id}/status`, {
         method: 'PATCH',
         headers: {'Content-Type':'application/json'},
         body: JSON.stringify({status: newStatus})
@@ -41,6 +42,9 @@ const ServiceToDo = () => {
 
     return (
          <div className=" mx-auto my-10 md:my-20">
+          <Helmet>
+            <title>Dakpion | Service To Do</title>
+          </Helmet>
             <div className="flex items-center gap-4 mb-10">
               <div className="w-1.5 h-14 bg-gradient-to-b from-indigo-500 via-purple-500 to-pink-500 rounded-sm"></div>
               <h2 className="text-4xl md:text-5xl font-black text-primary leading-tight">
@@ -50,7 +54,7 @@ const ServiceToDo = () => {
 
       {
         providerBooking.length === 0 ? (
-            <p className="text-3xl font-bold m-6">No One booked your service.</p>
+            <p className="text-3xl font-bold m-6 text-center mt-30">No One booked your service.</p>
         ):(
        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 ">
   {providerBooking?.map((booking, index) => (

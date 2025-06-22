@@ -9,7 +9,7 @@ const RootLayouts = () => {
             <div>
                 <Navbar></Navbar>
             </div>
-            <main className='flex-grow w-11/12 xl:w-5/6 mx-auto mt-15 md:mt-20 xl:mt-30'>
+            <main className='flex-grow w-11/12 xl:w-5/6 mx-auto'>
                 <Outlet></Outlet>
             </main>
             <div>

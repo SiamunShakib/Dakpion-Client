@@ -9,7 +9,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 const Slider = () => {
   return (
-    <div className=" mx-auto my-5 md:my-10 rounded-2xl overflow-hidden">
+    <div className="relative z-0 mx-auto my-5 md:my-10 xl:mt-20 rounded-2xl ">
       {import.meta.env.VITE_name}
       <Swiper
        modules={[Navigation, Pagination, Autoplay]}

@@ -4,6 +4,7 @@ import PopularServices from '../Components/PopularServices';
 import { useLoaderData } from 'react-router';
 import HowItWorks from '../Components/HowItWorks';
 import Testimonials from '../Components/Testimonials';
+import DemoNav from '../Components/DemoNav';
 
 const Home = () => {
 
@@ -13,6 +14,7 @@ const Home = () => {
             <Slider></Slider>
             <PopularServices services={services}></PopularServices>
             <HowItWorks></HowItWorks>
+            <DemoNav></DemoNav>
             <Testimonials></Testimonials>
         </div>
     );

@@ -30,7 +30,7 @@ const ServiceDetails = () => {
     };
 
         // send service to db
-    fetch("http://localhost:3000/bookedService", {
+    fetch("https://dakpion-server.vercel.app/bookedService", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(bookedService),
@@ -121,8 +121,8 @@ const ServiceDetails = () => {
 
       {/*  Modal */}
       {showModal && (
-  <div className="fixed inset-0 z-50 bg-black/20 backdrop-blur-sm flex items-center justify-center px-4">
-    <div className="relative w-full max-w-3xl bg-black/40 backdrop-blur-2xl text-white rounded-3xl p-10 shadow-[0_20px_60px_rgba(0,0,0,0.4)] border border-white/30 transition-all duration-300 transform scale-95 animate-[fadeIn_0.4s_ease-out_forwards]">
+  <div className="fixed max-h-screen inset-0 z-50 bg-black/20 backdrop-blur-sm flex items-center justify-center px-4">
+    <div className="relative max-h-screen my-5 overflow-y-scroll w-full max-w-3xl bg-black/40 backdrop-blur-2xl text-white rounded-3xl p-10 shadow-[0_20px_60px_rgba(0,0,0,0.4)] border border-white/30 transition-all duration-300 transform scale-95 animate-[fadeIn_0.4s_ease-out_forwards]">
 
       {/* Close Button */}
       <button

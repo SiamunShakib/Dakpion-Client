@@ -1,15 +1,16 @@
 import React, { use } from "react";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import { AuthContext } from "../../AuthContext";
 import { SlCalender } from "react-icons/sl";
 import { IoLogOutOutline } from "react-icons/io5";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
+import { FaRocket } from "react-icons/fa6";
 
 const BookedService = () => {
   const bookedService = useLoaderData();
   const {user} = use(AuthContext);
-  // const [review, setReview] = useState();
+  console.log('token in the context', user.accessToken)
   const userBooking = bookedService?.filter((booking)=> booking.userEmail === user?.email);
 
   const handleReview = e => {
@@ -20,10 +21,9 @@ const BookedService = () => {
     const userEmail = user.email;
     const userPhoto = user.photoURL;
     const review = ({reviewText, userName, userEmail, userPhoto})
-    console.log(review)
 
     // send review to database
-    fetch('http://localhost:3000/reviews', {
+    fetch('https://dakpion-server.vercel.app/reviews', {
       method: 'POST',
       headers: {'content-Type':'application/json'},
       body: JSON.stringify(review)
@@ -59,7 +59,24 @@ const BookedService = () => {
 
       {
         userBooking.length === 0 ? (
-            <p className="text-3xl font-bold m-6">You haven't booked any service yet.</p>
+            <div className="text-center">
+              <p className="text-3xl font-bold m-6 text-center mt-30">You haven't booked any service yet.</p>
+               <Link
+                    to="/allServices"
+                    className="relative inline-flex mx-auto items-center gap-3 px-12 py-4 font-bold uppercase tracking-widest text-white
+                    bg-gradient-to-br from-pink-500 via-purple-600 to-indigo-700
+                    rounded-lg
+                    shadow-lg shadow-indigo-900/50
+                    focus:outline-none focus:ring-4 focus:ring-indigo-500
+                    overflow-hidden
+                    transition duration-300 ease-in-out
+                    hover:brightness-110 hover:scale-105">
+                    {/* Skewed background accent */}
+                    <span className="absolute left-0 top-0 h-full w-12 bg-white/20 -skew-x-12 rounded-tr-lg rounded-br-lg pointer-events-none"></span>
+                     Book A Services
+                    <FaRocket className="relative text-xl text-white drop-shadow-md" />
+                </Link>
+            </div>
         ):(
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-4">

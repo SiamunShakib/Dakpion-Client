@@ -28,17 +28,18 @@ const Footer = () => {
             <a className="link link-hover">Cookie policy</a>
           </nav>
       </footer>
-      <footer className="footer bg-base-200 text-base-content border-base-300 border-t px-10 py-4">
+      <footer className="footer bg-base-200 text-base-content border-base-300 px-10 py-4">
+        <div className="w-full h-[2px] rounded-2xl bg-gradient-to-l from-indigo-500 via-purple-500 to-pink-500"></div>
         <aside className="grid-flow-col items-center">
           <img src="/img/dakpion-logo.png" className="h-15" alt="Dakpion-logo" />
           <p>
-            ACME Industries Ltd.
+            DAKPION.COM
             <br />
-            Providing reliable tech since 1992
+            Providing reliable Services since 1992
           </p>
         </aside>
         <nav className="md:place-self-center md:justify-self-end">
-          <div className="grid grid-flow-col gap-4 text-2xl">
+          <div className="grid grid-flow-col gap-4 text-2xl bg-gradient-to-b text-indigo-700">
             <a href="https://x.com/Siamun__Shakib" target="blank">
               <PiXLogoBold/>
             </a>

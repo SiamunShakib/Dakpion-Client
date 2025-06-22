@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FaArrowRight, FaMoneyBillWave, FaSearch } from 'react-icons/fa';
 import { Link } from 'react-router';
 import axios from 'axios';
+import { Helmet } from 'react-helmet-async';
 
 const AllServices = () => {
     // const allServices = useLoaderData();
@@ -10,7 +11,7 @@ const AllServices = () => {
 
     // initial fetch using axios
     useEffect(() => {
-      axios.get('http://localhost:3000/services')
+      axios.get('https://dakpion-server.vercel.app/services')
       .then( res => {
         setServices(res.data);
       })
@@ -24,13 +25,16 @@ const AllServices = () => {
         const value = e.target.value;
         setSearch(value);
 
-        axios.get(`http://localhost:3000/searchServices?q=${value}`)
+        axios.get(`https://dakpion-server.vercel.app/searchServices?q=${value}`)
         .then(res => setServices(res.data))
         .catch(error => console.error('search failed', error))
       }
     return (
 
 <div className="max-w-6xl mx-auto space-y-12 px-6 py-12">
+      <Helmet>
+        <title>Dakpion | All Services</title>
+      </Helmet>
    <div className="mb-16">
       {/* Tag + Icon */}
         <div className="inline-flex items-center gap-2 px-4 mt-10 py-1 text-sm font-semibold text-indigo-600 bg-indigo-100 rounded-full shadow-sm mb-4"> All Collection
