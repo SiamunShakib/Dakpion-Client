@@ -5,11 +5,10 @@ import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
 
 const AllServices = () => {
-    // const allServices = useLoaderData();
     const [search, setSearch] = useState('')
     const [services, setServices] = useState([]);
 
-    // initial fetch using axios
+    //  fetch using axios
     useEffect(() => {
       axios.get('https://dakpion-server.vercel.app/services')
       .then( res => {

@@ -1,17 +1,31 @@
-import React, { use } from "react";
-import { Link, useLoaderData } from "react-router";
+import React, { use, useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
 import { AuthContext } from "../../AuthContext";
 import { SlCalender } from "react-icons/sl";
 import { IoLogOutOutline } from "react-icons/io5";
 import { Helmet } from "react-helmet-async";
 import Swal from "sweetalert2";
 import { FaRocket } from "react-icons/fa6";
+import axios from "axios";
 
 const BookedService = () => {
-  const bookedService = useLoaderData();
+  const [bookedService, setBookedService] = useState();
   const {user} = use(AuthContext);
-  console.log('token in the context', user.accessToken)
-  const userBooking = bookedService?.filter((booking)=> booking.userEmail === user?.email);
+  const params = useParams();
+  const userBooking = bookedService ? bookedService.filter((booking)=> booking.userEmail === user?.email) : [];
+
+  useEffect(() => {
+    axios.get('https://dakpion-server.vercel.app/bookedService',{headers:{
+      authorization: `Bearer ${user.accessToken}`,
+      email: `${user.email}`
+    }})
+    .then(res => {
+      setBookedService(res.data)
+    })
+    .catch(error => {
+      console.log(error)
+    })
+  },[params])
 
   const handleReview = e => {
     e.preventDefault();

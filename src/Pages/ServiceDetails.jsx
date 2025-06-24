@@ -1,15 +1,32 @@
-import React, { useContext, useState } from "react";
-import { useLoaderData } from "react-router";
+import React, { useContext, useEffect, useState } from "react";
+import {  useParams } from "react-router";
 import { AuthContext } from "../../AuthContext";
 import Swal from "sweetalert2";
 import { Helmet } from "react-helmet-async";
 import { FiUser, FiMapPin, FiX, FiCalendar, FiCreditCard, FiHash, FiImage, FiMail } from "react-icons/fi";
+import axios from "axios";
 
 
 const ServiceDetails = () => {
-  const service = useLoaderData();
+  // const service = useLoaderData();
+  const [service, setService] = useState({});
   const { user } = useContext(AuthContext);
   const [showModal, setShowModal] = useState(false);
+  const params = useParams();
+
+  useEffect(() => {
+    axios.get(`https://dakpion-server.vercel.app/services/${params.id}`,{headers:{
+      authorization: `Bearer ${user.accessToken}`,
+      email: `${user.email}`
+    }})
+    .then(res => {
+      setService(res.data);
+    })
+    .catch(error => {
+      console.log(error);
+    })
+  },[params])
+
 
   const handleBooking = (e) => {
     e.preventDefault();

@@ -6,6 +6,32 @@ import { NavLink } from "react-router";
 const Footer = () => {
   return (
       <section>
+        <footer className="footer bg-base-200 text-base-content border-base-300 px-10 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 justify-between w-full items-baseline-last">
+          <aside className="items-center flex-row">
+          <img src="/img/dakpion-logo.png" className="h-15" alt="Dakpion-logo" />
+          <p>
+            DAKPION.COM
+            <br />
+            Providing reliable Services since 1992
+          </p>
+        </aside>
+        <nav className="md:justify-self-end">
+          <div className="grid grid-flow-col gap-4 text-2xl text-indigo-700 mt-5">
+            <a href="https://x.com/Siamun__Shakib" target="blank">
+              <PiXLogoBold/>
+            </a>
+            <a href="https://www.linkedin.com/in/siamun-shakib-608845255/" target="blank">
+              <FaLinkedin/>
+            </a>
+            <a href="https://www.facebook.com/siamun.shakib.2024/" target="blank">
+              <FaFacebook/>
+            </a>
+          </div>
+        </nav>
+        </div>
+        <div className="w-full h-[2px] rounded-2xl bg-gradient-to-l from-indigo-500 via-purple-500 to-pink-500"></div>
+      </footer>
         <footer className="footer sm:footer-horizontal bg-base-200 text-base-content p-10">
           <nav>
             <h6 className="footer-title">Services</h6>
@@ -28,30 +54,7 @@ const Footer = () => {
             <a className="link link-hover">Cookie policy</a>
           </nav>
       </footer>
-      <footer className="footer bg-base-200 text-base-content border-base-300 px-10 py-4">
-        <div className="w-full h-[2px] rounded-2xl bg-gradient-to-l from-indigo-500 via-purple-500 to-pink-500"></div>
-        <aside className="grid-flow-col items-center">
-          <img src="/img/dakpion-logo.png" className="h-15" alt="Dakpion-logo" />
-          <p>
-            DAKPION.COM
-            <br />
-            Providing reliable Services since 1992
-          </p>
-        </aside>
-        <nav className="md:place-self-center md:justify-self-end">
-          <div className="grid grid-flow-col gap-4 text-2xl bg-gradient-to-b text-indigo-700">
-            <a href="https://x.com/Siamun__Shakib" target="blank">
-              <PiXLogoBold/>
-            </a>
-            <a href="https://www.linkedin.com/in/siamun-shakib-608845255/" target="blank">
-              <FaLinkedin/>
-            </a>
-            <a href="https://www.facebook.com/siamun.shakib.2024/" target="blank">
-              <FaFacebook/>
-            </a>
-          </div>
-        </nav>
-      </footer>
+      
     </section>
   );
 };

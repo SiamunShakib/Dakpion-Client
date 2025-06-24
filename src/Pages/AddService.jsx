@@ -22,7 +22,7 @@ const AddService = () => {
     // send service to db
     fetch('https://dakpion-server.vercel.app/services',{
         method: 'POST',
-        headers: {'content-type':'application/json'},
+        headers: {'content-type':'application/json', authorization: `Bearer ${user.accessToken}`, email: `${user.email}`},
         body: JSON.stringify(newService)
     })
     .then(res => res.json())

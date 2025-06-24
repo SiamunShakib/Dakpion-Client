@@ -34,7 +34,6 @@ const Router = createBrowserRouter([
         {
           path: '/services/:id',
           element: <PrivateRoute><ServiceDetails/></PrivateRoute>,
-          loader: ({params}) => fetch(`https://dakpion-server.vercel.app/services/${params.id}`),
         },
         {
           path: '/allServices',
@@ -48,7 +47,6 @@ const Router = createBrowserRouter([
         },
         {
           path: '/bookedService',
-          loader: () => fetch('https://dakpion-server.vercel.app/bookedService'),
           element: <PrivateRoute><BookedService/></PrivateRoute>
         },
         {
