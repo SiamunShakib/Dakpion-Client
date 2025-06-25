@@ -1,17 +1,30 @@
-import React, { use } from 'react';
-import { useLoaderData } from 'react-router';
+import React, { use, useEffect, useState } from 'react';
 import { AuthContext } from '../../AuthContext';
 import { SlCalender } from 'react-icons/sl';
 import Swal from 'sweetalert2';
 import { Helmet } from 'react-helmet-async';
+import { useParams } from 'react-router';
+import axios from 'axios';
 
 const ServiceToDo = () => {
 
-    const toDoServices = useLoaderData();
+    const [toDoServices, setToDoService] = useState([]);
     const {user} = use(AuthContext);
     const providerBooking = toDoServices?.filter((booking)=> booking.providerEmail === user?.email);
+    const params = useParams();
     
-    // console.log(providerBooking.length)
+      useEffect(() => {
+        axios.get('https://dakpion-server.vercel.app/bookedService',{headers:{
+          authorization: `Bearer ${user.accessToken}`,
+          email: `${user.email}`
+        }})
+        .then(res => {
+          setToDoService(res.data)
+        })
+        .catch(error => {
+          Swal.fire("Error","can not get the service", error);
+        })
+      },[params])
 
     const handleStatusChange = (id, newStatus) => {
       fetch(`https://dakpion-server.vercel.app/bookedService/${id}/status`, {
@@ -128,9 +141,8 @@ const ServiceToDo = () => {
             className="w-full bg-white/10 text-pink-500 border border-white/30 backdrop-blur-md px-4 py-2 rounded-md shadow focus:outline-none focus:ring-2 focus:ring-pink-400 transition"
           >
             <option value="pending">Pending</option>
-            <option value="confirmed">Confirmed</option>
-            <option value='delivered'>Delivered</option>
-            <option value="cancelled">Cancelled</option>
+            <option value="working">Working</option>
+            <option value='complete'>Completed</option>
           </select>
         </div>
       </div>

@@ -9,7 +9,7 @@ import { FaRocket } from "react-icons/fa6";
 import axios from "axios";
 
 const BookedService = () => {
-  const [bookedService, setBookedService] = useState();
+  const [bookedService, setBookedService] = useState([]);
   const {user} = use(AuthContext);
   const params = useParams();
   const userBooking = bookedService ? bookedService.filter((booking)=> booking.userEmail === user?.email) : [];
@@ -23,7 +23,7 @@ const BookedService = () => {
       setBookedService(res.data)
     })
     .catch(error => {
-      console.log(error)
+      Swal.fire("Error","can not get the booked service", error);
     })
   },[params])
 
@@ -122,13 +122,11 @@ const BookedService = () => {
                   {/* service status */}
                   <span
                     className={`absolute top-4 right-4 px-4 py-1 text-md font-bold rounded-full border shadow-xl ${
-                      booking.serviceStatus === "confirmed"
-                        ? "border-green-400 text-green-500 bg-green-400/10"
+                      booking.serviceStatus === "complete"
+                        ? "border-green-400 text-green-700 bg-green-500/30"
                         : booking.serviceStatus === "pending"
                         ? "border-yellow-400 text-yellow-600 bg-yellow-400/30"
-                        : booking.serviceStatus === "delivered"
-                        ? "border-white text-white bg-white/50"
-                        : "border-red-400 text-red-500 bg-red-400/20"
+                        : "border-white text-white bg-black/50"
                     }`}
                   >
                     {booking.serviceStatus.toUpperCase()}
@@ -173,7 +171,7 @@ const BookedService = () => {
 
                   {/* review section */}
                   {
-                    booking.serviceStatus === "delivered" && (
+                    booking.serviceStatus === "complete" && (
                       <form onSubmit={handleReview} className="join w-full bg-black/50 flex justify-between p-2 rounded-md">
                       <input type="text" name="review" className="input join-item w-full bg-transparent border-none" placeholder="Enter you Review Here" />
                       {/* button */}

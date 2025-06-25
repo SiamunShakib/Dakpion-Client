@@ -1,5 +1,5 @@
-import React, { use, useState } from 'react';
-import { Link, useLoaderData } from 'react-router';
+import React, { use, useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { AuthContext } from '../../AuthContext';
 import Swal from 'sweetalert2';
 import { FaEdit, FaMoneyBillWave } from 'react-icons/fa';
@@ -7,16 +7,24 @@ import { GiCrossedBones } from 'react-icons/gi';
 import { MdDeleteOutline } from 'react-icons/md';
 import { Helmet } from 'react-helmet-async';
 import { FaRocket } from 'react-icons/fa6';
+import axios from 'axios';
 
 const ManageService = () => {
-
-    const services = useLoaderData();
-    const {user} = use(AuthContext);
-
-    const [myServices, setMyServices] = useState(services.filter((service) => service.providerEmail === user.email))
-
+    const [myServices, setMyServices] = useState([])
     const [selectedService, setSelectedService] = useState(null);
+    const {user} = use(AuthContext);
+    
 
+          useEffect(() => {
+            axios.get('https://dakpion-server.vercel.app/services')
+            .then(res => {
+              const filteredData = res.data.filter(service => service.providerEmail === user?.email);
+              setMyServices(filteredData);
+            })
+            .catch(error => {
+              Swal.fire("Error","can not get the service", error);
+            })
+          },[user?.email])
 
 
     const handleDelete = (id) => {

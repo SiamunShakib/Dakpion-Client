@@ -1,11 +1,26 @@
 // import React, { use } from 'react';
 
+import axios from "axios";
+import { useEffect, useState } from "react";
 import { FaMapMarkerAlt, FaMoneyBillWave, FaRocket, FaSearch,   } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
+import { AuthContext } from "../../AuthContext";
+import Swal from "sweetalert2";
 
-const PopularServices = ({services}) => {
+const PopularServices = () => {
+    const [services, setServices] = useState([]);
+    const displayedService = services?.slice(0, 6) || [];
+    const params = useParams();
 
-  const displayedService = services?.slice(0, 6) || [];
+          useEffect(() => {
+            axios.get('https://dakpion-server.vercel.app/services')
+            .then(res => {
+              setServices(res.data)
+            })
+            .catch(error => {
+              Swal.fire("Error","can not get the service", error);
+            })
+          },[params])
 
     return (
          <div className="my-20">

@@ -42,16 +42,15 @@ const Footer = () => {
           </nav>
           <nav>
             <h6 className="footer-title">Company</h6>
-            <a className="link link-hover">About us</a>
-            <a className="link link-hover">Contact</a>
-            <a className="link link-hover">Jobs</a>
-            <a className="link link-hover">Press kit</a>
+            <NavLink to='/aboutUs'>About Us</NavLink>
+            <NavLink to='/allServices'>Services</NavLink>
+            
           </nav>
           <nav>
             <h6 className="footer-title">Legal</h6>
-            <a className="link link-hover">Terms of use</a>
-            <a className="link link-hover">Privacy policy</a>
-            <a className="link link-hover">Cookie policy</a>
+            <NavLink to='/temsofUse'>Tems of Use</NavLink>
+            <NavLink to='/privacyPolicy'>Privacy Policy</NavLink>
+            <NavLink to='/cookiePolicy'>Cookie Policy</NavLink>
           </nav>
       </footer>
       

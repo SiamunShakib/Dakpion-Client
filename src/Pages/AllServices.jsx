@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState } from 'react';
 import { FaArrowRight, FaMoneyBillWave, FaSearch } from 'react-icons/fa';
 import { Link } from 'react-router';
 import axios from 'axios';
 import { Helmet } from 'react-helmet-async';
+import { AuthContext } from '../../AuthContext';
+import Swal from 'sweetalert2';
 
 const AllServices = () => {
     const [search, setSearch] = useState('')
     const [services, setServices] = useState([]);
-
     //  fetch using axios
     useEffect(() => {
       axios.get('https://dakpion-server.vercel.app/services')
@@ -15,7 +16,7 @@ const AllServices = () => {
         setServices(res.data);
       })
       .catch(error => {
-        console.log(error('failed to fetch service', error))
+        Swal.fire("Error","can not get the service", error);
       });
     },[])
 
@@ -107,7 +108,7 @@ const AllServices = () => {
             className="w-12 h-12 rounded-full object-cover ring-2 ring-purple-600 transition-transform duration-300 group-hover:scale-110"
           />
           <div>
-            <p className="text-gray-900 font-medium">{service.providerName}</p>
+            <p className="text-secondary font-medium">{service.providerName}</p>
             <p className="text-purple-600 font-semibold text-sm">{service.area}</p>
           </div>
         </div>

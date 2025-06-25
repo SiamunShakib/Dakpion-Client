@@ -23,7 +23,7 @@ const ServiceDetails = () => {
       setService(res.data);
     })
     .catch(error => {
-      console.log(error);
+      Swal.fire("Error","can not get the service", error);
     })
   },[params])
 

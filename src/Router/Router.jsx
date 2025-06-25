@@ -13,7 +13,10 @@ import BookedService from "../Pages/BookedService";
 import ServiceToDo from "../Pages/ServiceToDo";
 import AllServices from "../Pages/AllServices";
 import Error from "../Pages/Error";
-// import { preinit } from "react-dom";
+import AboutUs from "../Pages/AboutUs";
+import TermsOfUse from "../Pages/TemsOfUse";
+import PrivacyPolicy from "../Pages/PrivacyPolicy";
+import CookiePolicy from "../Pages/CookiePosicy";
 
 
 const Router = createBrowserRouter([
@@ -24,7 +27,6 @@ const Router = createBrowserRouter([
     children: [
         {
             index: true,
-            loader: () => fetch('https://dakpion-server.vercel.app/services'),
             Component: Home,
         },
         {
@@ -37,12 +39,10 @@ const Router = createBrowserRouter([
         },
         {
           path: '/allServices',
-          loader: () => fetch('https://dakpion-server.vercel.app/services'),
           Component: AllServices,
         },
         {
           path: '/manageService',
-          loader: () => fetch('https://dakpion-server.vercel.app/services'),
           element: <PrivateRoute><ManageService/></PrivateRoute>
         },
         {
@@ -51,7 +51,6 @@ const Router = createBrowserRouter([
         },
         {
           path: '/serviceToDo',
-          loader: () => fetch('https://dakpion-server.vercel.app/bookedService'),
           element: <PrivateRoute><ServiceToDo/></PrivateRoute>
         },
         {
@@ -61,7 +60,24 @@ const Router = createBrowserRouter([
         {
           path: '/login',
           Component: Login
-                }
+        },
+        {
+          path: '/aboutUs',
+          Component: AboutUs
+        },
+        {
+          path: '/temsofUse',
+          Component: TermsOfUse
+        },
+        {
+          path:'/privacyPolicy',
+          Component: PrivacyPolicy
+        },
+        {
+          path: '/cookiePolicy',
+          Component: CookiePolicy
+        }
+
     ]
   },
 ]);

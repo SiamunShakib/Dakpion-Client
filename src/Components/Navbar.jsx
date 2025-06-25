@@ -204,9 +204,9 @@ const responsiveLinks = (
    </div>
 
     {/* Navbar end */}
-    <div className="navbar-end flex items-center gap-4">
+    <div className="navbar-end flex items-center gap-4 ">
       {user && (
-        <NavLink to="/" className="relative group hover:scale-105 transition-transform duration-200">
+        <NavLink to="/" className="relative group hover:scale-105 transition-transform duration-200 hidden md:flex">
           <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-br from-green-400 via-emerald-500 to-teal-400 shadow-[0_0_15px_4px_rgba(0,255,180,0.4)] animate-pulse">
             <img
               src={user.photoURL || 'https://i.ibb.co/PvTtyb2t/free-user-icon-3296-thumb.png'}
